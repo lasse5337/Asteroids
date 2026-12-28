@@ -46,11 +46,21 @@ def main():
         #player1.update(dt)
         updatable.update(dt)
 
+        #collison check Asteroid - Player
         for sprite in asteroids:
             if sprite.collide_with(player1):
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+
+        #collison check Asteroid - Shot
+        for asteroid in asteroids:
+            for shot in shots:
+                if asteroid.collide_with(shot):
+                    log_event("asteroid_shot")
+                    asteroid.kill()
+                    shot.kill()
+
 
 
         pygame.display.flip()
